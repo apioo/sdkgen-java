@@ -11,8 +11,13 @@
 package app.sdkgen.client;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class AccessToken {
     private final String accessToken;
     private final String tokenType;
@@ -28,22 +33,27 @@ public class AccessToken {
         this.scope = scope;
     }
 
+    @JsonProperty("access_token")
     public String getAccessToken() {
         return accessToken;
     }
 
+    @JsonProperty("token_type")
     public String getTokenType() {
         return tokenType;
     }
 
+    @JsonProperty("expires_in")
     public int getExpiresIn() {
         return expiresIn;
     }
 
+    @JsonProperty("refresh_token")
     public String getRefreshToken() {
         return refreshToken;
     }
 
+    @JsonProperty("scope")
     public String getScope() {
         return scope;
     }
@@ -52,11 +62,17 @@ public class AccessToken {
         return this.refreshToken != null && !this.refreshToken.isEmpty();
     }
 
+    @JsonIgnore
     public long getExpiresInTimestamp()
     {
         long nowTimestamp = System.currentTimeMillis() / 1000;
 
         long expiresIn = this.getExpiresIn();
+        if (expiresIn <= 0) {
+            // the server has provided no lifetime
+            return Integer.MAX_VALUE;
+        }
+
         if (expiresIn < 529196400) {
             // in case the expires in is lower than 1986-10-09 we assume that the field represents the duration in seconds
             // otherwise it is probably a timestamp
