@@ -54,7 +54,10 @@ public class HttpClientFactory {
             } else {
                 httpRequest.addHeader("User-Agent", ClientAbstract.USER_AGENT);
             }
-            httpRequest.addHeader("Accept", "application/json");
+            // the generated operation may already request a different content type
+            if (!httpRequest.containsHeader("Accept")) {
+                httpRequest.addHeader("Accept", "application/json");
+            }
         }
 
     }
