@@ -21,6 +21,8 @@ import org.junit.Test;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -93,6 +95,31 @@ public class ParserTest {
         Assert.assertEquals("19:19:00", builder.getQueryParams().get(7).getValue());
         Assert.assertEquals("name", builder.getQueryParams().get(8).getName());
         Assert.assertEquals("foo", builder.getQueryParams().get(8).getValue());
+    }
+
+    @Test
+    public void testUrlEncoding() {
+        Parser parser = new Parser("https://api.acme.com", new ObjectMapper());
+
+        Assert.assertEquals("https://api.acme.com/foo/a%2Fb%20c%3Fd%23e%25f:g", parser.url("/foo/{bar}", this.newMap("bar", "a/b c?d#e%f:g")));
+        Assert.assertEquals("https://api.acme.com/foo/%E2%82%AC", parser.url("/foo/{bar}", this.newMap("bar", "\u20ac")));
+    }
+
+    @Test
+    public void testQueryTypes() {
+        Parser parser = new Parser("https://api.acme.com/", new ObjectMapper());
+
+        Map<String, Object> map = new LinkedHashMap<>();
+        map.put("datetime", OffsetDateTime.of(2023, 2, 21, 19, 19, 0, 0, ZoneOffset.ofHours(2)));
+        map.put("long", 9000000000L);
+        map.put("list", List.of("a", "b"));
+
+        URIBuilder builder = new URIBuilder();
+        parser.query(builder, map);
+
+        Assert.assertEquals("2023-02-21T19:19:00+02:00", builder.getQueryParams().get(0).getValue());
+        Assert.assertEquals("9000000000", builder.getQueryParams().get(1).getValue());
+        Assert.assertEquals("a,b", builder.getQueryParams().get(2).getValue());
     }
 
     private Map<String, Object> newMap(String key, Object value) {
