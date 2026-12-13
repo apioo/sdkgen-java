@@ -5,115 +5,142 @@
 
 package app.sdkgen.client.generated;
 
-import com.fasterxml.jackson.annotation.JsonGetter;
-import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.*;
+
+@JsonSubTypes({
+})
 public class TestRequest {
+    @JsonProperty("int")
     private Integer _int;
+
+    @JsonProperty("float")
     private Double _float;
+
+    @JsonProperty("string")
     private String string;
+
+    @JsonProperty("bool")
     private Boolean bool;
+
+    @JsonProperty("dateString")
     private java.time.LocalDate dateString;
-    private java.time.LocalDateTime dateTimeString;
+
+    @JsonProperty("dateTimeString")
+    private java.time.OffsetDateTime dateTimeString;
+
+    @JsonProperty("timeString")
     private java.time.LocalTime timeString;
+
+    @JsonProperty("arrayScalar")
     private java.util.List<String> arrayScalar;
+
+    @JsonProperty("arrayObject")
     private java.util.List<TestObject> arrayObject;
+
+    @JsonProperty("mapScalar")
     private TestMapScalar mapScalar;
+
+    @JsonProperty("mapObject")
     private TestMapObject mapObject;
+
+    @JsonProperty("object")
     private TestObject object;
-    @JsonSetter("int")
+
+
     public void setInt(Integer _int) {
         this._int = _int;
     }
-    @JsonGetter("int")
+
     public Integer getInt() {
         return this._int;
     }
-    @JsonSetter("float")
+
     public void setFloat(Double _float) {
         this._float = _float;
     }
-    @JsonGetter("float")
+
     public Double getFloat() {
         return this._float;
     }
-    @JsonSetter("string")
+
     public void setString(String string) {
         this.string = string;
     }
-    @JsonGetter("string")
+
     public String getString() {
         return this.string;
     }
-    @JsonSetter("bool")
+
     public void setBool(Boolean bool) {
         this.bool = bool;
     }
-    @JsonGetter("bool")
+
     public Boolean getBool() {
         return this.bool;
     }
-    @JsonSetter("dateString")
+
     public void setDateString(java.time.LocalDate dateString) {
         this.dateString = dateString;
     }
-    @JsonGetter("dateString")
+
     public java.time.LocalDate getDateString() {
         return this.dateString;
     }
-    @JsonSetter("dateTimeString")
-    public void setDateTimeString(java.time.LocalDateTime dateTimeString) {
+
+    public void setDateTimeString(java.time.OffsetDateTime dateTimeString) {
         this.dateTimeString = dateTimeString;
     }
-    @JsonGetter("dateTimeString")
-    public java.time.LocalDateTime getDateTimeString() {
+
+    public java.time.OffsetDateTime getDateTimeString() {
         return this.dateTimeString;
     }
-    @JsonSetter("timeString")
+
     public void setTimeString(java.time.LocalTime timeString) {
         this.timeString = timeString;
     }
-    @JsonGetter("timeString")
+
     public java.time.LocalTime getTimeString() {
         return this.timeString;
     }
-    @JsonSetter("arrayScalar")
+
     public void setArrayScalar(java.util.List<String> arrayScalar) {
         this.arrayScalar = arrayScalar;
     }
-    @JsonGetter("arrayScalar")
+
     public java.util.List<String> getArrayScalar() {
         return this.arrayScalar;
     }
-    @JsonSetter("arrayObject")
+
     public void setArrayObject(java.util.List<TestObject> arrayObject) {
         this.arrayObject = arrayObject;
     }
-    @JsonGetter("arrayObject")
+
     public java.util.List<TestObject> getArrayObject() {
         return this.arrayObject;
     }
-    @JsonSetter("mapScalar")
+
     public void setMapScalar(TestMapScalar mapScalar) {
         this.mapScalar = mapScalar;
     }
-    @JsonGetter("mapScalar")
+
     public TestMapScalar getMapScalar() {
         return this.mapScalar;
     }
-    @JsonSetter("mapObject")
+
     public void setMapObject(TestMapObject mapObject) {
         this.mapObject = mapObject;
     }
-    @JsonGetter("mapObject")
+
     public TestMapObject getMapObject() {
         return this.mapObject;
     }
-    @JsonSetter("object")
+
     public void setObject(TestObject object) {
         this.object = object;
     }
-    @JsonGetter("object")
+
     public TestObject getObject() {
         return this.object;
     }
 }
+

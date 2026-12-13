@@ -5,7 +5,6 @@
 
 package app.sdkgen.client.generated;
 
-import com.fasterxml.jackson.annotation.JsonGetter;
-import com.fasterxml.jackson.annotation.JsonSetter;
 public class TestMapScalar extends java.util.HashMap<String, String> {
 }
+

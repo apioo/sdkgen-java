@@ -32,7 +32,6 @@ public class ProductTag extends TagAbstract {
         super(httpClient, objectMapper, parser);
     }
 
-
     /**
      * Returns a collection
      */
@@ -55,7 +54,7 @@ public class ProductTag extends TagAbstract {
 
             return this.httpClient.execute(request, response -> {
                 if (response.getCode() >= 200 && response.getCode() <= 299) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<TestResponse>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<TestResponse>(){});
 
                     return data;
                 }
@@ -63,6 +62,8 @@ public class ProductTag extends TagAbstract {
                 var statusCode = response.getCode();
                 throw new UnknownStatusCodeException("The server returned an unknown status code: " + statusCode);
             });
+        } catch (ClientException e) {
+            throw e;
         } catch (URISyntaxException | IOException e) {
             throw new ClientException("An unknown error occurred: " + e.getMessage(), e);
         }
@@ -89,20 +90,22 @@ public class ProductTag extends TagAbstract {
 
             return this.httpClient.execute(request, response -> {
                 if (response.getCode() >= 200 && response.getCode() <= 299) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<TestResponse>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<TestResponse>(){});
 
                     return data;
                 }
 
                 var statusCode = response.getCode();
                 if (statusCode == 500) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<TestResponse>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<TestResponse>(){});
 
                     throw new TestResponseException(data);
                 }
 
                 throw new UnknownStatusCodeException("The server returned an unknown status code: " + statusCode);
             });
+        } catch (ClientException e) {
+            throw e;
         } catch (URISyntaxException | IOException e) {
             throw new ClientException("An unknown error occurred: " + e.getMessage(), e);
         }
@@ -130,7 +133,7 @@ public class ProductTag extends TagAbstract {
 
             return this.httpClient.execute(request, response -> {
                 if (response.getCode() >= 200 && response.getCode() <= 299) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<TestResponse>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<TestResponse>(){});
 
                     return data;
                 }
@@ -138,6 +141,8 @@ public class ProductTag extends TagAbstract {
                 var statusCode = response.getCode();
                 throw new UnknownStatusCodeException("The server returned an unknown status code: " + statusCode);
             });
+        } catch (ClientException e) {
+            throw e;
         } catch (URISyntaxException | IOException e) {
             throw new ClientException("An unknown error occurred: " + e.getMessage(), e);
         }
@@ -165,7 +170,7 @@ public class ProductTag extends TagAbstract {
 
             return this.httpClient.execute(request, response -> {
                 if (response.getCode() >= 200 && response.getCode() <= 299) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<TestResponse>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<TestResponse>(){});
 
                     return data;
                 }
@@ -173,6 +178,8 @@ public class ProductTag extends TagAbstract {
                 var statusCode = response.getCode();
                 throw new UnknownStatusCodeException("The server returned an unknown status code: " + statusCode);
             });
+        } catch (ClientException e) {
+            throw e;
         } catch (URISyntaxException | IOException e) {
             throw new ClientException("An unknown error occurred: " + e.getMessage(), e);
         }
@@ -198,7 +205,7 @@ public class ProductTag extends TagAbstract {
 
             return this.httpClient.execute(request, response -> {
                 if (response.getCode() >= 200 && response.getCode() <= 299) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<TestResponse>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<TestResponse>(){});
 
                     return data;
                 }
@@ -206,6 +213,8 @@ public class ProductTag extends TagAbstract {
                 var statusCode = response.getCode();
                 throw new UnknownStatusCodeException("The server returned an unknown status code: " + statusCode);
             });
+        } catch (ClientException e) {
+            throw e;
         } catch (URISyntaxException | IOException e) {
             throw new ClientException("An unknown error occurred: " + e.getMessage(), e);
         }
@@ -232,7 +241,7 @@ public class ProductTag extends TagAbstract {
 
             return this.httpClient.execute(request, response -> {
                 if (response.getCode() >= 200 && response.getCode() <= 299) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<TestResponse>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<TestResponse>(){});
 
                     return data;
                 }
@@ -246,6 +255,8 @@ public class ProductTag extends TagAbstract {
 
                 throw new UnknownStatusCodeException("The server returned an unknown status code: " + statusCode);
             });
+        } catch (ClientException e) {
+            throw e;
         } catch (URISyntaxException | IOException e) {
             throw new ClientException("An unknown error occurred: " + e.getMessage(), e);
         }
@@ -254,7 +265,7 @@ public class ProductTag extends TagAbstract {
     /**
      * Test form content type
      */
-    public TestResponse form(List<org.apache.hc.core5.http.NameValuePair> payload) throws ClientException {
+    public TestResponse form(java.util.List<org.apache.hc.core5.http.NameValuePair> payload) throws ClientException {
         try {
             Map<String, Object> pathParams = new HashMap<>();
 
@@ -266,26 +277,27 @@ public class ProductTag extends TagAbstract {
             this.parser.query(builder, queryParams, queryStructNames);
 
             HttpPost request = new HttpPost(builder.build());
-            request.setEntity(new UrlEncodedFormEntity(payload));
+            request.setEntity(new UrlEncodedFormEntity(payload, StandardCharsets.UTF_8));
 
-            request.setHeader("Content-Type", "application/x-www-form-urlencoded");
 
             return this.httpClient.execute(request, response -> {
                 if (response.getCode() >= 200 && response.getCode() <= 299) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<TestResponse>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<TestResponse>(){});
 
                     return data;
                 }
 
                 var statusCode = response.getCode();
                 if (statusCode == 500) {
-                    var data = URLEncodedUtils.parse(EntityUtils.toString(response.getEntity()), StandardCharsets.UTF_8);
+                    var data = URLEncodedUtils.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), StandardCharsets.UTF_8);
 
                     throw new FormException(data);
                 }
 
                 throw new UnknownStatusCodeException("The server returned an unknown status code: " + statusCode);
             });
+        } catch (ClientException e) {
+            throw e;
         } catch (URISyntaxException | IOException e) {
             throw new ClientException("An unknown error occurred: " + e.getMessage(), e);
         }
@@ -312,20 +324,22 @@ public class ProductTag extends TagAbstract {
 
             return this.httpClient.execute(request, response -> {
                 if (response.getCode() >= 200 && response.getCode() <= 299) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<TestResponse>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<TestResponse>(){});
 
                     return data;
                 }
 
                 var statusCode = response.getCode();
                 if (statusCode == 500) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), Object.class);
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), Object.class);
 
                     throw new JsonException(data);
                 }
 
                 throw new UnknownStatusCodeException("The server returned an unknown status code: " + statusCode);
             });
+        } catch (ClientException e) {
+            throw e;
         } catch (URISyntaxException | IOException e) {
             throw new ClientException("An unknown error occurred: " + e.getMessage(), e);
         }
@@ -351,7 +365,7 @@ public class ProductTag extends TagAbstract {
 
             return this.httpClient.execute(request, response -> {
                 if (response.getCode() >= 200 && response.getCode() <= 299) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<TestResponse>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<TestResponse>(){});
 
                     return data;
                 }
@@ -366,6 +380,8 @@ public class ProductTag extends TagAbstract {
 
                 throw new UnknownStatusCodeException("The server returned an unknown status code: " + statusCode);
             });
+        } catch (ClientException e) {
+            throw e;
         } catch (URISyntaxException | IOException e) {
             throw new ClientException("An unknown error occurred: " + e.getMessage(), e);
         }
@@ -386,26 +402,27 @@ public class ProductTag extends TagAbstract {
             this.parser.query(builder, queryParams, queryStructNames);
 
             HttpPost request = new HttpPost(builder.build());
-            request.setEntity(new StringEntity(payload, ContentType.create("text/plain")));
+            request.setEntity(new StringEntity(payload, ContentType.create("text/plain", StandardCharsets.UTF_8)));
 
-            request.setHeader("Content-Type", "text/plain");
 
             return this.httpClient.execute(request, response -> {
                 if (response.getCode() >= 200 && response.getCode() <= 299) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<TestResponse>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<TestResponse>(){});
 
                     return data;
                 }
 
                 var statusCode = response.getCode();
                 if (statusCode == 500) {
-                    var data = EntityUtils.toString(response.getEntity());
+                    var data = EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8);
 
                     throw new TextException(data);
                 }
 
                 throw new UnknownStatusCodeException("The server returned an unknown status code: " + statusCode);
             });
+        } catch (ClientException e) {
+            throw e;
         } catch (URISyntaxException | IOException e) {
             throw new ClientException("An unknown error occurred: " + e.getMessage(), e);
         }
@@ -426,26 +443,27 @@ public class ProductTag extends TagAbstract {
             this.parser.query(builder, queryParams, queryStructNames);
 
             HttpPost request = new HttpPost(builder.build());
-            request.setEntity(new StringEntity(payload, ContentType.create("application/xml")));
+            request.setEntity(new StringEntity(payload, ContentType.create("application/xml", StandardCharsets.UTF_8)));
 
-            request.setHeader("Content-Type", "application/xml");
 
             return this.httpClient.execute(request, response -> {
                 if (response.getCode() >= 200 && response.getCode() <= 299) {
-                    var data = this.parser.parse(EntityUtils.toString(response.getEntity()), new TypeReference<TestResponse>(){});
+                    var data = this.parser.parse(EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8), new TypeReference<TestResponse>(){});
 
                     return data;
                 }
 
                 var statusCode = response.getCode();
                 if (statusCode == 500) {
-                    var data = EntityUtils.toString(response.getEntity());
+                    var data = EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8);
 
                     throw new XmlException(data);
                 }
 
                 throw new UnknownStatusCodeException("The server returned an unknown status code: " + statusCode);
             });
+        } catch (ClientException e) {
+            throw e;
         } catch (URISyntaxException | IOException e) {
             throw new ClientException("An unknown error occurred: " + e.getMessage(), e);
         }

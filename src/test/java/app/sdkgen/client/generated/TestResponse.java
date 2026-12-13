@@ -5,70 +5,87 @@
 
 package app.sdkgen.client.generated;
 
-import com.fasterxml.jackson.annotation.JsonGetter;
-import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.*;
+
+@JsonSubTypes({
+})
 public class TestResponse {
+    @JsonProperty("args")
     private TestMapScalar args;
+
+    @JsonProperty("data")
     private String data;
+
+    @JsonProperty("files")
     private TestMapScalar files;
+
+    @JsonProperty("form")
     private TestMapScalar form;
+
+    @JsonProperty("headers")
     private TestMapScalar headers;
+
+    @JsonProperty("json")
     private TestRequest json;
+
+    @JsonProperty("method")
     private String method;
-    @JsonSetter("args")
+
+
     public void setArgs(TestMapScalar args) {
         this.args = args;
     }
-    @JsonGetter("args")
+
     public TestMapScalar getArgs() {
         return this.args;
     }
-    @JsonSetter("data")
+
     public void setData(String data) {
         this.data = data;
     }
-    @JsonGetter("data")
+
     public String getData() {
         return this.data;
     }
-    @JsonSetter("files")
+
     public void setFiles(TestMapScalar files) {
         this.files = files;
     }
-    @JsonGetter("files")
+
     public TestMapScalar getFiles() {
         return this.files;
     }
-    @JsonSetter("form")
+
     public void setForm(TestMapScalar form) {
         this.form = form;
     }
-    @JsonGetter("form")
+
     public TestMapScalar getForm() {
         return this.form;
     }
-    @JsonSetter("headers")
+
     public void setHeaders(TestMapScalar headers) {
         this.headers = headers;
     }
-    @JsonGetter("headers")
+
     public TestMapScalar getHeaders() {
         return this.headers;
     }
-    @JsonSetter("json")
+
     public void setJson(TestRequest json) {
         this.json = json;
     }
-    @JsonGetter("json")
+
     public TestRequest getJson() {
         return this.json;
     }
-    @JsonSetter("method")
+
     public void setMethod(String method) {
         this.method = method;
     }
-    @JsonGetter("method")
+
     public String getMethod() {
         return this.method;
     }
 }
+
