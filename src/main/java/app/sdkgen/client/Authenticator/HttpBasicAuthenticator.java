@@ -16,6 +16,7 @@ import org.apache.hc.core5.http.EntityDetails;
 import org.apache.hc.core5.http.HttpRequest;
 import org.apache.hc.core5.http.protocol.HttpContext;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 
 public class HttpBasicAuthenticator implements AuthenticatorInterface {
@@ -27,6 +28,6 @@ public class HttpBasicAuthenticator implements AuthenticatorInterface {
 
     @Override
     public void process(HttpRequest httpRequest, EntityDetails entityDetails, HttpContext httpContext) {
-        httpRequest.addHeader("Authorization", "Basic " + Base64.getEncoder().encodeToString((this.credentials.getUserName() + ":" + this.credentials.getPassword()).getBytes()));
+        httpRequest.addHeader("Authorization", "Basic " + Base64.getEncoder().encodeToString((this.credentials.getUserName() + ":" + this.credentials.getPassword()).getBytes(StandardCharsets.UTF_8)));
     }
 }
