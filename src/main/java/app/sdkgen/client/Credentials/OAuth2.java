@@ -30,8 +30,8 @@ public class OAuth2 implements CredentialsInterface {
         this.clientSecret = clientSecret;
         this.tokenUrl = tokenUrl;
         this.authorizationUrl = authorizationUrl;
-        this.tokenStore = tokenStore;
-        this.scopes = scopes;
+        this.tokenStore = tokenStore != null ? tokenStore : new MemoryTokenStore();
+        this.scopes = scopes != null ? scopes : new ArrayList<>();
     }
 
     public OAuth2(String clientId, String clientSecret, String tokenUrl, String authorizationUrl) {
