@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 
 public class FileTokenStore implements TokenStoreInterface {
@@ -56,9 +57,7 @@ public class FileTokenStore implements TokenStoreInterface {
         try {
             String json = new ObjectMapper().writeValueAsString(token);
 
-            FileWriter file = new FileWriter(this.getFileName());
-            file.write(json);
-            file.close();
+            Files.writeString(this.getFileName().toPath(), json, StandardCharsets.UTF_8);
         } catch (IOException e) {
             throw new TokenPersistException("Could not persist token", e);
         }
